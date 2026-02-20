@@ -18,7 +18,7 @@ def delete_student(student_id):
     return delete(student_id)
 
 def get_student_by_id(student_id):
-    return get_by_id(student_id)
+    return get_student_by_id(student_id)
 
 def list_students():  # noqa: E501
     """list students"""
@@ -26,3 +26,6 @@ def list_students():  # noqa: E501
 
 def update_student(student_id):
     return update(student_id)
+
+def average_grade(student_id):
+    return average_grade(student_id)

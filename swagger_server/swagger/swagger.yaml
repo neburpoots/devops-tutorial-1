@@ -53,6 +53,28 @@ paths:
         "409":
           description: Already exists
       x-openapi-router-controller: swagger_server.controllers.default_controller
+  /student/{student_id}/average_grade:
+    get:
+      summary: gets average grade
+      description: Returns average grade of student
+      operationId: get_average_grade
+      parameters:
+        - name: student_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: number
+                format: float
+        "404":
+          description: Not found or no grades
+      x-openapi-router-controller: swagger_server.controllers.default_controller
   /student/{student_id}:
     get:
       summary: gets student
@@ -110,6 +132,7 @@ paths:
         "404":
           description: not found
       x-openapi-router-controller: swagger_server.controllers.default_controller
+
     delete:
       summary: deletes student
       description: delete a single student
@@ -131,6 +154,7 @@ paths:
         "404":
           description: Student with specified student_id cannot be found
       x-openapi-router-controller: swagger_server.controllers.default_controller
+
 components:
   schemas:
     GradeRecord:
